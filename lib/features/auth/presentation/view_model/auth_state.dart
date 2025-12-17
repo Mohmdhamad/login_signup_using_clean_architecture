@@ -1,4 +1,4 @@
-import 'package:login_signup_using_clean_architecture/core/errors/failure.dart';
+import '../../../../core/errors/failure.dart';
 
 import '../../domain/entities/user_entity.dart';
 
@@ -14,10 +14,12 @@ final class LoginSuccess extends AuthState {
   final UserEntity user;
   LoginSuccess({required this.user});
 }
+
 final class SignupSuccess extends AuthState {
   final UserEntity user;
   SignupSuccess({required this.user});
 }
+
 final class AuthFailure extends AuthState {
   final Failure failure;
 

@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
-import 'package:login_signup_using_clean_architecture/core/errors/failure.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/data/data_sources/auth_remote_data_source.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/domain/entities/user_entity.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/domain/repositories/auth_repo.dart';
+import '../../../../core/errors/failure.dart';
+import '../data_sources/auth_remote_data_source.dart';
+import '../../domain/entities/user_entity.dart';
+import '../../domain/repositories/auth_repo.dart';
 
 import '../../../../core/errors/exceptions.dart';
 import '../data_sources/auth_local_data_source.dart';
@@ -38,9 +38,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required SignupModel signupModel,
   }) async {
     try {
-      final result = await remoteDataSource.register(
-        model: signupModel
-      );
+      final result = await remoteDataSource.register(model: signupModel);
 
       return Right(result.user);
     } on ServerException catch (e) {

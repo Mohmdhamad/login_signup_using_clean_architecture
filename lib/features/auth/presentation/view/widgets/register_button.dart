@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/data/models/signup_model.dart';
+import '../../../data/models/signup_model.dart';
 
 import '../../../../../core/routes/routes.dart';
 import '../../view_model/auth_cubit.dart';

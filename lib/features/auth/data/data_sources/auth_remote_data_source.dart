@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:login_signup_using_clean_architecture/core/database/api/end_ponits.dart';
-import 'package:login_signup_using_clean_architecture/core/errors/exceptions.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/data/models/auth_model.dart';
+import '../../../../core/database/api/end_ponits.dart';
+import '../../../../core/errors/exceptions.dart';
+import '../models/auth_model.dart';
 
 import '../../../../core/database/api/api_consumer.dart';
 import '../../../../core/database/api/api_interpreter.dart';
@@ -25,9 +25,7 @@ class AuthRemoteDataSource {
     }
   }
 
-  register({
-    required SignupModel model,
-  }) async {
+  register({required SignupModel model}) async {
     try {
       final response = await api.post(
         EndPoint.register,
@@ -35,7 +33,7 @@ class AuthRemoteDataSource {
           ApiKey.name: model.name,
           ApiKey.email: model.email,
           ApiKey.password: model.password,
-          ApiKey.profileImage : model.profileImage,
+          ApiKey.profileImage: model.profileImage,
           ApiKey.gender: model.gender,
           ApiKey.nationalId: model.nationalId,
           ApiKey.phone: model.phone,

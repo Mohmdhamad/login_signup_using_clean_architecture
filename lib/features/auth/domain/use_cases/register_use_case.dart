@@ -9,7 +9,7 @@ class RegisterUseCase {
   final AuthRepository repository;
   RegisterUseCase({required this.repository});
   Future<Either<Failure, UserEntity>> register({
-    required SignupModel signupModel
+    required SignupModel signupModel,
   }) async {
     return repository.register(signupModel: signupModel);
   }

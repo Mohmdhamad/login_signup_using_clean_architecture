@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/presentation/view/widgets/register_button.dart';
 
 import '../../../../../core/utils/validator.dart';
 import 'auth_form_field.dart';
+import 'register_button.dart';
 
 class RegisterForm extends StatefulWidget {
   const RegisterForm({super.key});

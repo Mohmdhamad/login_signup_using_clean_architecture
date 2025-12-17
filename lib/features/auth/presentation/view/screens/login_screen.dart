@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:login_signup_using_clean_architecture/core/routes/routes.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/presentation/view/widgets/auth_footer.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/presentation/view/widgets/auth_header.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/presentation/view/widgets/login_form.dart';
+import '../../../../../core/routes/routes.dart';
+import '../widgets/auth_footer.dart';
+import '../widgets/auth_header.dart';
+import '../widgets/login_form.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});

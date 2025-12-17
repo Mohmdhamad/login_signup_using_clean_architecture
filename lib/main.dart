@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:login_signup_using_clean_architecture/core/database/cache/cache_helper.dart';
-import 'package:login_signup_using_clean_architecture/core/service_loacator/service_loacator.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/data/data_sources/auth_local_data_source.dart';
-import 'package:login_signup_using_clean_architecture/features/auth/presentation/view_model/auth_cubit.dart';
 
+import 'core/database/cache/cache_helper.dart';
 import 'core/routes/app_routes.dart';
 import 'core/routes/routes.dart';
+import 'core/service_loacator/service_loacator.dart';
 import 'core/utils/app_colors.dart';
+import 'features/auth/data/data_sources/auth_local_data_source.dart';
+import 'features/auth/presentation/view_model/auth_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
