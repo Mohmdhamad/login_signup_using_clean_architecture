@@ -1,10 +1,12 @@
 import 'package:dartz/dartz.dart';
+import 'package:login_signup_using_clean_architecture/core/errors/failure.dart';
 import 'package:login_signup_using_clean_architecture/features/auth/data/data_sources/auth_remote_data_source.dart';
 import 'package:login_signup_using_clean_architecture/features/auth/domain/entities/user_entity.dart';
 import 'package:login_signup_using_clean_architecture/features/auth/domain/repositories/auth_repo.dart';
 
 import '../../../../core/errors/exceptions.dart';
 import '../data_sources/auth_local_data_source.dart';
+import '../models/signup_model.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource remoteDataSource;
@@ -16,7 +18,7 @@ class AuthRepositoryImpl implements AuthRepository {
   });
 
   @override
-  Future<Either<String, UserEntity>> login({
+  Future<Either<Failure, UserEntity>> login({
     required String email,
     required String password,
   }) async {
@@ -27,26 +29,22 @@ class AuthRepositoryImpl implements AuthRepository {
       );
       return Right(model.user);
     } on ServerException catch (e) {
-      return Left(e.errorModel.errorMessage);
+      return Left(Failure(errMessage: e.errorModel.errorMessage));
     }
   }
 
   @override
-  Future<Either<String, UserEntity>> register({
-    required String name,
-    required String email,
-    required String password,
+  Future<Either<Failure, UserEntity>> register({
+    required SignupModel signupModel,
   }) async {
     try {
-      final model = await remoteDataSource.register(
-        name: name,
-        email: email,
-        password: password,
+      final result = await remoteDataSource.register(
+        model: signupModel
       );
 
-      return Right(model.user);
+      return Right(result.user);
     } on ServerException catch (e) {
-      return Left(e.errorModel.errorMessage);
+      return Left(Failure(errMessage: e.errorModel.errorMessage));
     }
   }
 

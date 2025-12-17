@@ -25,8 +25,8 @@ class LoginButton extends StatelessWidget {
         if (state is AuthFailure) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
-        } else if (state is AuthSuccess) {
+          ).showSnackBar(SnackBar(content: Text(state.failure.errMessage)));
+        } else if (state is LoginSuccess) {
           ScaffoldMessenger.of(
             context,
           ).showSnackBar(SnackBar(content: Text('Login Success')));

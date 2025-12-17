@@ -1,6 +1,5 @@
-import '../../domain/entities/user_entity.dart';
-
 import '../../../../core/database/api/end_ponits.dart';
+import '../../domain/entities/user_entity.dart';
 
 class UserModel extends UserEntity {
   final String phone;

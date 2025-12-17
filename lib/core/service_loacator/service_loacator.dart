@@ -22,6 +22,8 @@ Future<void> setupConfig() async {
   getIt.registerLazySingleton<ApiConsumer>(
     () => DioConsumer(dio: getIt<Dio>()),
   );
+  // Cache
+  getIt.registerSingleton<CacheHelper>(CacheHelper());
 
   // Remote Data Source
   getIt.registerLazySingleton<AuthRemoteDataSource>(

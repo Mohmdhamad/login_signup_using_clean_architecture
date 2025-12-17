@@ -5,6 +5,7 @@ import 'package:login_signup_using_clean_architecture/features/auth/data/models/
 
 import '../../../../core/database/api/api_consumer.dart';
 import '../../../../core/database/api/api_interpreter.dart';
+import '../models/signup_model.dart';
 
 class AuthRemoteDataSource {
   final ApiConsumer api;
@@ -25,22 +26,19 @@ class AuthRemoteDataSource {
   }
 
   register({
-    required String name,
-    required String email,
-    required String password,
+    required SignupModel model,
   }) async {
     try {
       final response = await api.post(
         EndPoint.register,
         data: {
-          ApiKey.name: name,
-          ApiKey.email: email,
-          ApiKey.password: password,
-          ApiKey.profileImage : ApiKey.testProfileImage,
-          // Change here after every register.
-          ApiKey.gender: 'male',
-          ApiKey.nationalId: '30001113334565',
-          ApiKey.phone: '01288368888',
+          ApiKey.name: model.name,
+          ApiKey.email: model.email,
+          ApiKey.password: model.password,
+          ApiKey.profileImage : model.profileImage,
+          ApiKey.gender: model.gender,
+          ApiKey.nationalId: model.nationalId,
+          ApiKey.phone: model.phone,
         },
       );
       return AuthModel.fromJson(response);

@@ -1,17 +1,17 @@
 import 'package:dartz/dartz.dart';
+import '../../../../core/errors/failure.dart';
 
+import '../../data/models/signup_model.dart';
 import '../entities/user_entity.dart';
 import '../repositories/auth_repo.dart';
 
 class RegisterUseCase {
   final AuthRepository repository;
   RegisterUseCase({required this.repository});
-  Future<Either<String, UserEntity>> register({
-    required String name,
-    required String email,
-    required String password,
+  Future<Either<Failure, UserEntity>> register({
+    required SignupModel signupModel
   }) async {
-    return repository.register(name: name, email: email, password: password);
+    return repository.register(signupModel: signupModel);
   }
 
   Future<void> saveToken(String token) async {

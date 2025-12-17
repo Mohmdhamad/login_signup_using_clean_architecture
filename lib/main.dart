@@ -11,8 +11,8 @@ import 'core/utils/app_colors.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await CacheHelper().init();
   await setupConfig();
+  await getIt<CacheHelper>().init();
   final String? token = getIt<AuthLocalDataSource>().getToken();
   runApp(
     BlocProvider(

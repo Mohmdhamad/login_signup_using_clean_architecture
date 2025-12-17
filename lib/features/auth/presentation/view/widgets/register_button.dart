@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:login_signup_using_clean_architecture/features/auth/data/models/signup_model.dart';
 
 import '../../../../../core/routes/routes.dart';
 import '../../view_model/auth_cubit.dart';
@@ -27,8 +28,11 @@ class RegisterButton extends StatelessWidget {
         if (state is AuthFailure) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
-        } else if (state is AuthSuccess) {
+          ).showSnackBar(SnackBar(content: Text(state.failure.errMessage)));
+        } else if (state is SignupSuccess) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Register Success')));
           Navigator.pushReplacementNamed(context, Routes.homeScreenRoute);
         }
       },
@@ -40,9 +44,11 @@ class RegisterButton extends StatelessWidget {
             if (!formKey.currentState!.validate()) return;
 
             context.read<AuthCubit>().register(
-              name: nameController.text,
-              email: emailController.text,
-              password: passwordController.text,
+              signupModel: SignupModel(
+                name: nameController.text,
+                email: emailController.text,
+                password: passwordController.text,
+              ),
             );
           },
         );
